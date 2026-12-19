@@ -8,6 +8,9 @@ disabled_rules:
   - block_based_kvo
   - trailing_comma # covered-by swift-format
 
+opt_in_rules:
+  - force_unwrapping
+
 line_length:
   warning: 200
   error: 300
