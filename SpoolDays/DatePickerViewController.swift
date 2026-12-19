@@ -2,7 +2,6 @@ import HorizonCalendar
 import UIKit
 
 class DatePickerViewController: UIViewController {
-    var calendarView: CalendarView!
     var initialDate: Date
     var onSelected: ((Date) -> Void)?
 
@@ -25,11 +24,12 @@ class DatePickerViewController: UIViewController {
 
     func loadDatePicker() {
         let calendar = Calendar.current
-        let startDate = calendar.date(byAdding: .year, value: -10, to: Date())!
-        let endDate = calendar.date(byAdding: .year, value: 10, to: Date())!
-        calendarView = CalendarView(initialContent: makeContent(startDate: startDate, endDate: endDate))
+        let today = Date()
+        let startDate = calendar.date(byAdding: .year, value: -10, to: today) ?? today
+        let endDate = calendar.date(byAdding: .year, value: 10, to: today) ?? today
+        let calendarView = CalendarView(initialContent: makeContent(startDate: startDate, endDate: endDate))
         calendarView.daySelectionHandler = { [weak self] day in
-            let selectedDate = calendar.date(from: day.components)!
+            guard let selectedDate = calendar.date(from: day.components) else { return }
             self?.dismiss(animated: true) {
                 self?.onSelected?(selectedDate)
             }
@@ -61,8 +61,7 @@ class DatePickerViewController: UIViewController {
             let selectedDay = calendar.dateComponents([.year, .month, .day], from: self?.initialDate ?? Date())
             let isSelected = day.components.year == selectedDay.year && day.components.month == selectedDay.month && day.components.day == selectedDay.day
             // Check if it's weekend (Saturday = 7, Sunday = 1)
-            let date = calendar.date(from: day.components)!
-            let weekday = calendar.component(.weekday, from: date)
+            let weekday = calendar.date(from: day.components).map { calendar.component(.weekday, from: $0) }
             let isWeekend = weekday == 1 || weekday == 7  // Sunday = 1, Saturday = 7
             if isSelected {
                 invariantViewProperties.backgroundShapeDrawingConfig = DrawingConfig(
