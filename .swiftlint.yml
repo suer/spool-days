@@ -1,5 +1,6 @@
 excluded:
   - vendor
+  - e2e/node_modules
   - "**/.build"
 
 disabled_rules:
