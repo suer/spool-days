@@ -15,5 +15,9 @@
     "appium-xcuitest-driver": "^13.0.7",
     "tsx": "^4.20.4",
     "webdriverio": "^10.0.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "minimatch": "^11.0.25"
   }
 }
